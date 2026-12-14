@@ -1,0 +1,14 @@
+{
+  "name": "online-shopping-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TypeScript OOP practical: online shopping management system",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "run": "npm run build && npm start"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  }
+}
