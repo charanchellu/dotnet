@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile - CSS Fundamentals</title>
+
+    <style>
+
+        /* General Styling */
+        body {
+            background-color: #f2f6fc;
+            font-family: Arial, sans-serif;
+            color: #333333;
+            margin: 20px;
+            line-height: 1.6;
+        }
+
+        /* Main Heading */
+        h1 {
+            color: navy;
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px gray;
+        }
+
+        h2 {
+            color: rgb(35, 90, 160);
+            font-size: 23px;
+            text-decoration: underline;
+        }
+
+        /* Student Information */
+        .profile {
+            background-color: white;
+            padding: 20px;
+            border: 2px solid #cccccc;
+        }
+
+        .student-name {
+            color: #0066cc;
+            font-size: 25px;
+            font-weight: bold;
+            text-align: center;
+            text-transform: capitalize;
+        }
+
+        .about {
+            background-color: rgba(0, 128, 128, 0.12);
+            padding: 12px;
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        .italic-text {
+            font-style: italic;
+            color: hsl(280, 60%, 40%);
+        }
+
+        /* Technical Skills */
+        .skills {
+            background-color: hsla(120, 60%, 50%, 0.12);
+            padding: 15px;
+        }
+
+        .skills li {
+            font-size: 16px;
+            letter-spacing: 1px;
+            word-spacing: 3px;
+        }
+
+        /* Courses */
+        .courses {
+            background-color: #fff3e0;
+            padding: 15px;
+        }
+
+        .highlight {
+            color: rgb(200, 70, 30);
+            font-weight: bold;
+        }
+
+        /* Contact Information */
+        .contact {
+            background-color: #e8eaf6;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .contact p {
+            color: hsl(220, 70%, 35%);
+        }
+
+        .footer {
+            color: gray;
+            font-size: 13px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        hr {
+            border: 1px solid #cccccc;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Student Profile</h1>
+
+    <hr>
+
+    <!-- Student Information -->
+
+    <div class="profile">
+
+        <h2>Personal Information</h2>
+
+        <p class="student-name">Vijay Perecharla</p>
+
+        <p class="about">
+            Hello! My name is Vijay. I am a Computer Science Engineering
+            student specializing in Artificial Intelligence and Machine
+            Learning. I am interested in software development, web
+            technologies and artificial intelligence.
+        </p>
+
+        <p class="italic-text">
+            My goal is to become a skilled software developer and build
+            useful real-world applications.
+        </p>
+
+    </div>
+
+    <br>
+
+    <!-- Technical Skills -->
+
+    <div class="skills">
+
+        <h2>Technical Skills</h2>
+
+        <ul>
+            <li>Python</li>
+            <li>Java</li>
+            <li>C Programming</li>
+            <li>HTML and CSS</li>
+            <li>JavaScript</li>
+            <li>SQL</li>
+            <li>C#</li>
+        </ul>
+
+    </div>
+
+    <br>
+
+    <!-- Courses -->
+
+    <div class="courses">
+
+        <h2>Courses</h2>
+
+        <ol>
+            <li>Web Development</li>
+            <li>Database Management Systems</li>
+            <li>Data Structures and Algorithms</li>
+            <li>Artificial Intelligence and Machine Learning</li>
+            <li><span class="highlight">.NET Full Stack Development</span></li>
+        </ol>
+
+    </div>
+
+    <br>
+
+    <!-- Color Values Demonstration -->
+
+    <h2>CSS Color Values Demonstration</h2>
+
+    <p style="color: red;">
+        This text uses a Color Name: red.
+    </p>
+
+    <p style="color: #0066cc;">
+        This text uses HEX Color: #0066cc.
+    </p>
+
+    <p style="color: rgb(0, 128, 0);">
+        This text uses RGB Color: rgb(0, 128, 0).
+    </p>
+
+    <p style="background-color: rgba(255, 165, 0, 0.3);">
+        This background uses RGBA Color: rgba(255, 165, 0, 0.3).
+    </p>
+
+    <p style="color: hsl(280, 70%, 40%);">
+        This text uses HSL Color: hsl(280, 70%, 40%).
+    </p>
+
+    <p style="background-color: hsla(200, 80%, 50%, 0.2);">
+        This background uses HSLA Color: hsla(200, 80%, 50%, 0.2).
+    </p>
+
+    <br>
+
+    <!-- Contact Information -->
+
+    <div class="contact">
+
+        <h2>Contact Information</h2>
+
+        <p>Email: vijay@example.com</p>
+
+        <p>Phone: 9876543210</p>
+
+        <p>Location: Andhra Pradesh, India</p>
+
+    </div>
+
+    <br>
+
+    <footer class="footer">
+
+        <p>CSS Fundamentals - Task 1</p>
+
+        <p>Student Profile Webpage</p>
+
+    </footer>
+
+</body>
+</html>

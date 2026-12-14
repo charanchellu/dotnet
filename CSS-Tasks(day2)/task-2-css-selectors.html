@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Information - CSS Selectors</title>
+
+    <style>
+
+        /* 1. Universal Selector */
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 20px;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* 2. Element Selector */
+        p {
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* 3. ID Selector */
+        #main-heading {
+            color: darkblue;
+            text-align: center;
+            background-color: lightblue;
+            padding: 20px;
+        }
+
+        /* 4. Class Selector */
+        .course-card {
+            background-color: white;
+            padding: 20px;
+            margin: 15px 0;
+            border: 1px solid #cccccc;
+            border-radius: 8px;
+        }
+
+        /* 5. Grouping Selector */
+        h1, p {
+            font-family: Arial, sans-serif;
+        }
+
+        /* 6. Descendant Selector */
+        div p {
+            color: #555555;
+        }
+
+        /* 7. Child Selector */
+        div > p {
+            background-color: #e3f2fd;
+            padding: 8px;
+        }
+
+        /* 8. Adjacent Sibling Selector */
+        h2 + p {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* 9. General Sibling Selector */
+        h2 ~ p {
+            font-style: italic;
+        }
+
+        /* 10. Attribute Selector */
+        input[type="text"] {
+            border: 2px solid blue;
+            padding: 10px;
+            background-color: #f0f8ff;
+        }
+
+        /* 11. Pseudo-class: Hover */
+        button:hover {
+            background-color: darkblue;
+            color: white;
+            cursor: pointer;
+        }
+
+        a:hover {
+            color: red;
+        }
+
+        /* Pseudo-class: Focus */
+        input:focus {
+            outline: 2px solid orange;
+            background-color: #fff8e7;
+        }
+
+        /* Pseudo-class: First Child */
+        .course-list li:first-child {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* Pseudo-class: Last Child */
+        .course-list li:last-child {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* Pseudo-class: Nth Child */
+        .course-list li:nth-child(2) {
+            color: blue;
+            background-color: #e3f2fd;
+        }
+
+        /* 12. Pseudo-element: First Letter */
+        .description::first-letter {
+            font-size: 30px;
+            color: red;
+            font-weight: bold;
+        }
+
+        /* Pseudo-element: First Line */
+        .intro::first-line {
+            color: purple;
+            font-weight: bold;
+        }
+
+        /* Pseudo-element: Before */
+        .course-card h2::before {
+            content: "★ ";
+            color: orange;
+        }
+
+        /* Pseudo-element: After */
+        .course-card h2::after {
+            content: " - Course";
+            color: gray;
+            font-size: 13px;
+        }
+
+        /* Button Styling */
+        button {
+            background-color: #2196f3;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 5px;
+        }
+
+        /* Registration Form */
+        .registration {
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #cccccc;
+        }
+
+        input, select {
+            margin: 8px 0;
+            padding: 8px;
+        }
+
+        .student-details {
+            background-color: #fff3e0;
+            padding: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: gray;
+            margin-top: 30px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Main Heading -->
+
+    <h1 id="main-heading">Course Information Portal</h1>
+
+    <p class="intro">
+        Welcome to our Course Information Portal.
+        Explore different courses, their descriptions and student details.
+    </p>
+
+    <hr>
+
+    <!-- Course Information -->
+
+    <h2>Available Courses</h2>
+
+    <div class="course-card">
+
+        <h2>Web Development</h2>
+
+        <p>
+            Web Development teaches students how to create websites
+            using HTML, CSS and JavaScript.
+        </p>
+
+        <p>
+            Duration: 3 Months
+        </p>
+
+        <div>
+            <p>
+                Topics include HTML, CSS, JavaScript and Responsive Design.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="course-card">
+
+        <h2>.NET Full Stack Development</h2>
+
+        <p>
+            This course teaches frontend and backend development
+            using C#, ASP.NET Core and SQL Server.
+        </p>
+
+        <p>
+            Duration: 6 Months
+        </p>
+
+        <div>
+            <p>
+                Topics include C#, ASP.NET Core, SQL Server and Web APIs.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="course-card">
+
+        <h2>Python Programming</h2>
+
+        <p>
+            Python is a popular programming language used in
+            automation, data science and artificial intelligence.
+        </p>
+
+        <p>
+            Duration: 2 Months
+        </p>
+
+    </div>
+
+    <hr>
+
+    <!-- Course List -->
+
+    <h2>Course List</h2>
+
+    <ul class="course-list">
+
+        <li>HTML and CSS</li>
+
+        <li>JavaScript</li>
+
+        <li>C# Programming</li>
+
+        <li>ASP.NET Core</li>
+
+        <li>SQL Server</li>
+
+    </ul>
+
+    <hr>
+
+    <!-- Student Details -->
+
+    <h2>Student Details</h2>
+
+    <div class="student-details">
+
+        <p><strong>Name:</strong> Vijay Perecharla</p>
+
+        <p><strong>Department:</strong> CSE - AI & ML</p>
+
+        <p><strong>College:</strong> Engineering College</p>
+
+        <p><strong>Qualification:</strong> B.Tech</p>
+
+    </div>
+
+    <hr>
+
+    <!-- Registration Form -->
+
+    <h2>Course Registration</h2>
+
+    <div class="registration">
+
+        <form action="#" method="post">
+
+            <label for="name">Student Name:</label>
+
+            <br>
+
+            <input type="text" id="name" name="name"
+                placeholder="Enter your name">
+
+            <br>
+
+            <label for="email">Email Address:</label>
+
+            <br>
+
+            <input type="email" id="email" name="email"
+                placeholder="Enter your email">
+
+            <br>
+
+            <label for="selected-course">Select Course:</label>
+
+            <br>
+
+            <select id="selected-course" name="course">
+
+                <option value="">Choose a course</option>
+
+                <option value="web">Web Development</option>
+
+                <option value="dotnet">.NET Full Stack Development</option>
+
+                <option value="python">Python Programming</option>
+
+            </select>
+
+            <br><br>
+
+            <button type="submit">Register</button>
+
+            <button type="reset">Reset</button>
+
+        </form>
+
+    </div>
+
+    <hr>
+
+    <!-- Pseudo Element Demonstration -->
+
+    <h2>About Our Training Programs</h2>
+
+    <p class="description">
+        Our training programs help students develop practical
+        technical skills through hands-on projects and assignments.
+        Students learn programming, web development and database
+        technologies.
+    </p>
+
+    <hr>
+
+    <!-- Links -->
+
+    <h2>Useful Learning Resources</h2>
+
+    <p>
+        Visit the following websites to improve your skills:
+    </p>
+
+    <ul>
+
+        <li>
+            <a href="https://www.w3schools.com/"
+                target="_blank">W3Schools</a>
+        </li>
+
+        <li>
+            <a href="https://developer.mozilla.org/"
+                target="_blank">MDN Web Docs</a>
+        </li>
+
+        <li>
+            <a href="https://learn.microsoft.com/"
+                target="_blank">Microsoft Learn</a>
+        </li>
+
+    </ul>
+
+    <hr>
+
+    <footer>
+
+        <p>CSS Fundamentals - Task 2</p>
+
+        <p>CSS Selectors Demonstration</p>
+
+    </footer>
+
+</body>
+</html>
