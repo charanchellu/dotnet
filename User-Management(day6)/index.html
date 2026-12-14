@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive user management dashboard powered by the DummyJSON Users API.">
+  <title>User Management Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="PeopleDesk dashboard home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>People<span class="brand-light">Desk</span></span>
+      </a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#dashboard" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">▦</span> Dashboard
+        </a>
+        <a class="nav-link" href="#directory">
+          <span class="nav-icon" aria-hidden="true">♙</span> User directory
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon" aria-hidden="true">?</div>
+          <strong>Need a hand?</strong>
+          <p>This dashboard uses sample data from the DummyJSON API.</p>
+          <a href="https://dummyjson.com/docs/users" target="_blank" rel="noreferrer">API documentation <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="profile-mini">
+          <div class="profile-avatar">VP</div>
+          <div><strong>Dashboard Admin</strong><span>Local preview</span></div>
+          <span class="profile-menu" aria-hidden="true">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="top">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-separator">/</span><strong>Users</strong></div>
+        <div class="topbar-right">
+          <span class="live-indicator"><span></span> API connected when loaded</span>
+          <div class="top-avatar" aria-label="Dashboard Admin">VP</div>
+        </div>
+      </header>
+
+      <section class="page-heading" id="dashboard">
+        <div>
+          <p class="eyebrow">PEOPLE OPERATIONS</p>
+          <h1>User management</h1>
+          <p class="page-subtitle">View, search and organise your people directory in one place.</p>
+        </div>
+        <button class="button button-primary" id="refreshBtn" type="button">
+          <span class="refresh-icon" aria-hidden="true">↻</span> Refresh data
+        </button>
+      </section>
+
+      <section class="stats-grid" aria-label="User statistics">
+        <article class="stat-card stat-total">
+          <div class="stat-top"><span>Total users</span><span class="stat-icon purple" aria-hidden="true">♙</span></div>
+          <div class="stat-value" id="totalUsers">—</div>
+          <div class="stat-foot"><span class="stat-dot purple-dot"></span> Records available in API</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Male users</span><span class="stat-icon blue" aria-hidden="true">♂</span></div>
+          <div class="stat-value" id="maleUsers">—</div>
+          <div class="stat-foot"><span class="stat-dot blue-dot"></span> Male profiles</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Female users</span><span class="stat-icon pink" aria-hidden="true">♀</span></div>
+          <div class="stat-value" id="femaleUsers">—</div>
+          <div class="stat-foot"><span class="stat-dot pink-dot"></span> Female profiles</div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Departments</span><span class="stat-icon green" aria-hidden="true">▤</span></div>
+          <div class="stat-value" id="departmentTotal">—</div>
+          <div class="stat-foot"><span class="stat-dot green-dot"></span> Unique departments</div>
+        </article>
+      </section>
+
+      <section class="directory-section" id="directory">
+        <div class="section-heading">
+          <div>
+            <h2>Team directory</h2>
+            <p>Browse and manage the people in your workspace.</p>
+          </div>
+          <div class="result-count" id="resultCount" aria-live="polite">Loading users…</div>
+        </div>
+
+        <div class="toolbar" aria-label="Search and filter users">
+          <label class="search-box" for="searchInput">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search by first or last name…" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <label class="select-wrap" for="genderFilter">
+            <span class="sr-only">Filter by gender</span>
+            <select id="genderFilter">
+              <option value="all">All genders</option>
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </label>
+          <label class="select-wrap" for="ageFilter">
+            <span class="sr-only">Filter by age</span>
+            <select id="ageFilter">
+              <option value="all">All ages</option>
+              <option value="above">Above 30</option>
+              <option value="below">Below 30</option>
+            </select>
+          </label>
+          <label class="select-wrap department-select" for="departmentFilter">
+            <span class="sr-only">Filter by company department</span>
+            <select id="departmentFilter">
+              <option value="all">All departments</option>
+            </select>
+          </label>
+          <label class="select-wrap sort-select" for="sortSelect">
+            <span class="sr-only">Sort users</span>
+            <select id="sortSelect">
+              <option value="name-asc">Name: A–Z</option>
+              <option value="name-desc">Name: Z–A</option>
+              <option value="age-asc">Age: Low to high</option>
+              <option value="age-desc">Age: High to low</option>
+            </select>
+          </label>
+          <button class="button button-quiet" id="clearFiltersBtn" type="button">Clear filters</button>
+        </div>
+
+        <div class="directory-meta">
+          <span id="showingText">Showing users</span>
+          <span class="directory-meta-right">10 users per page</span>
+        </div>
+
+        <div id="statusMessage" class="status-message" role="status" aria-live="polite">
+          <span class="spinner" aria-hidden="true"></span> Fetching user data from DummyJSON…
+        </div>
+        <div id="userGrid" class="user-grid" aria-live="polite"></div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon" aria-hidden="true">⌕</div>
+          <h3>No users found</h3>
+          <p>Try changing your search or filter selections.</p>
+          <button class="button button-outline" id="emptyClearBtn" type="button">Clear all filters</button>
+        </div>
+
+        <footer class="pagination-footer">
+          <span id="pageSummary">Page 1</span>
+          <div class="pagination-controls">
+            <button class="page-button" id="previousBtn" type="button" disabled>← Previous</button>
+            <span class="page-number" id="pageNumber">1</span>
+            <button class="page-button" id="nextBtn" type="button" disabled>Next →</button>
+          </div>
+        </footer>
+      </section>
+
+      <section class="department-summary" aria-labelledby="departmentSummaryTitle">
+        <div class="department-summary-heading">
+          <div><h2 id="departmentSummaryTitle">Department overview</h2><p>Distribution of users across company departments.</p></div>
+          <span class="summary-tag">Live data</span>
+        </div>
+        <div class="department-list" id="departmentList">
+          <p class="muted-text">Department counts will appear after users load.</p>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <span>PeopleDesk · User Management Dashboard</span>
+        <span>Data provided by <a href="https://dummyjson.com/users" target="_blank" rel="noreferrer">DummyJSON API</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="userModal" role="presentation">
+    <section class="user-modal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+      <button class="modal-close" id="closeModalBtn" type="button" aria-label="Close user details">×</button>
+      <div id="modalContent"></div>
+    </section>
+  </div>
+</body>
+</html>
