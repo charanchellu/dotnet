@@ -1,0 +1,14 @@
+{
+  "name": "employee-management-day9",
+  "version": "1.0.0",
+  "description": "TypeScript employee management practical demonstrating modules, types, configuration and decorators.",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "run": "npm run build && npm start"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
