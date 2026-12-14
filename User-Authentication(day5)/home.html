@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personalized home page for the AuthFlow frontend authentication demo.">
+    <title>Home | AuthFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/home.js" defer></script>
+</head>
+<body class="home-page">
+    <header class="topbar">
+        <a class="brand brand-dark" href="home.html"><span class="brand-mark">A</span> AuthFlow</a>
+        <button class="button button-outline" id="logoutButton" type="button" onclick="logoutUser()">Log out</button>
+    </header>
+
+    <main class="dashboard-shell">
+        <section class="welcome-card" id="welcomeCard">
+            <div class="welcome-copy">
+                <p class="eyebrow">Your dashboard</p>
+                <h1 id="welcomeTitle">Welcome!</h1>
+                <p class="welcome-subtitle">You are successfully signed in. Here are your registered account details.</p>
+            </div>
+            <div class="avatar-circle" id="userInitials" aria-hidden="true">U</div>
+        </section>
+
+        <section class="details-card">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">Account overview</p>
+                    <h2>Your profile</h2>
+                </div>
+                <span class="status-pill"><span class="status-dot"></span> Active session</span>
+            </div>
+
+            <div class="profile-grid">
+                <article class="profile-item">
+                    <span class="profile-label">Full name</span>
+                    <p id="profileName">—</p>
+                </article>
+                <article class="profile-item">
+                    <span class="profile-label">Username</span>
+                    <p id="profileUsername">—</p>
+                </article>
+                <article class="profile-item profile-item-wide">
+                    <span class="profile-label">Email address</span>
+                    <p id="profileEmail">—</p>
+                </article>
+            </div>
+
+            <div class="dashboard-footer">
+                <p>Your login session is stored in this browser tab using <code>sessionStorage</code>.</p>
+                <button class="button button-primary" id="homeLogoutButton" type="button">Log out of account</button>
+            </div>
+        </section>
+
+        <p class="security-note"><strong>Learning demo:</strong> Account data is stored in localStorage. Never store real passwords in browser storage in a production application.</p>
+    </main>
+</body>
+</html>

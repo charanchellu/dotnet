@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to the AuthFlow frontend authentication demo.">
+    <title>Sign In | AuthFlow</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/login.js" defer></script>
+</head>
+<body class="auth-page">
+    <main class="auth-layout auth-layout-compact">
+        <section class="brand-panel" aria-label="Application introduction">
+            <a class="brand" href="register.html"><span class="brand-mark">A</span> AuthFlow</a>
+            <div class="brand-copy">
+                <p class="eyebrow">Welcome back</p>
+                <h1>Good to<br>see you again.</h1>
+                <p class="brand-description">Sign in with the username and password you registered on this browser.</p>
+            </div>
+            <p class="brand-foot">Your learning project for JavaScript DOM and browser storage.</p>
+        </section>
+
+        <section class="form-panel login-panel" id="loginCard">
+            <div class="form-heading">
+                <p class="eyebrow">Member access</p>
+                <h2>Sign in to AuthFlow</h2>
+                <p>Enter your account credentials to continue.</p>
+            </div>
+
+            <div id="loginMessage" class="message" role="alert" aria-live="polite"></div>
+
+            <form id="loginForm" novalidate>
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <input type="text" id="loginUsername" name="username" placeholder="Your username" autocomplete="username" required>
+                    <small class="field-error" id="loginUsernameError"></small>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-with-action">
+                        <input type="password" id="loginPassword" name="password" placeholder="Your password" autocomplete="current-password" required>
+                        <button class="input-action" type="button" id="toggleLoginPassword" aria-label="Show password">Show</button>
+                    </div>
+                    <small class="field-error" id="loginPasswordError"></small>
+                </div>
+
+                <button class="button button-primary button-full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+            </form>
+
+            <p class="form-switch">New to AuthFlow? <a href="register.html">Create an account</a></p>
+            <p class="demo-note">Login state is stored in sessionStorage and ends when you log out or close the browser tab.</p>
+        </section>
+    </main>
+</body>
+</html>
